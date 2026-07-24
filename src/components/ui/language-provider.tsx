@@ -16,7 +16,7 @@ const copy = {
     libraryTitle: "我的日历文件", search: "按文件名或日程关键词搜索", eventsCount: "条日程", emptyLibrary: "暂无历史文件", emptyLibraryHint: "从首页上传并生成 ICS 后，记录会安全地保存在这里。",
     settingsTitle: "账号设置", profile: "个人资料", boundPhone: "绑定手机", saveProfile: "保存绑定信息", changePassword: "修改密码", passwordLongHint: "新密码（需含大小写字母和数字）", sendBoundCode: "向绑定邮箱发送验证码", updated: "资料已更新", bindFirst: "请先绑定邮箱，再进行邮件验证码重置。", logout: "退出登录",
     helpTitle: "使用帮助", help1Title: "1. 上传并校对", help1: "在首页拖入 PDF、图片、Excel、Word、CSV 或 TXT，等待 AI 提取日程。带有“待确认”的项目说明原始信息可能模糊，请先手动核对。", help2Title: "2. 导出 ICS / CSV", help2: "ICS 可直接导入日历；CSV 会根据当前所选语言生成对应表头。生成 ICS 后记录会保存至个人文件库。", help3Title: "3. 导入日历", appleHelp: "Apple 日历：双击 .ics 文件，选择目标日历后导入。", googleHelp: "Google 日历：网页端“设置 → 导入和导出 → 导入”。", outlookHelp: "Outlook：文件 → 打开和导出 → 导入/导出 → 导入 iCalendar。", mobileHelp: "Windows/安卓：在日历应用中选择导入文件或分享 .ics 文件打开。",
-    csvTitle: "事件名称", csvStart: "开始时间", csvEnd: "结束时间", csvLocation: "地点", csvNotes: "备注", csvRecurrence: "重复规则", csvReminder: "提醒时间（分钟）", csvReview: "待确认", yes: "是", no: "否", parseFailed: "解析失败",
+    csvTitle: "事件名称", csvStart: "开始时间", csvEnd: "结束时间", csvLocation: "地点", csvNotes: "备注", csvRecurrence: "重复规则", csvReminder: "提醒时间（分钟）", csvReview: "待确认", yes: "是", no: "否", parseFailed: "解析失败", serviceUnavailable: "服务暂时不可用，请稍后重试或联系管理员检查数据库配置。",
   },
   en: {
     home: "Home", library: "My Calendar Files", settings: "Account Settings", help: "Help", theme: "Light / Dark", language: "切换为中文",
@@ -29,7 +29,7 @@ const copy = {
     libraryTitle: "My Calendar Files", search: "Search by filename or event keyword", eventsCount: "events", emptyLibrary: "No files yet", emptyLibraryHint: "Generate an ICS file from Home and it will be stored securely here.",
     settingsTitle: "Account Settings", profile: "Profile", boundPhone: "Phone number", saveProfile: "Save profile", changePassword: "Change password", passwordLongHint: "New password (uppercase, lowercase and number)", sendBoundCode: "Send code to bound email", updated: "Profile updated", bindFirst: "Bind an email address before resetting your password.", logout: "Sign out",
     helpTitle: "Help", help1Title: "1. Upload and review", help1: "Drop PDF, image, Excel, Word, CSV or TXT files on the Home page. Review any item marked “Review needed” because its source may be ambiguous.", help2Title: "2. Export ICS / CSV", help2: "ICS imports directly into calendars. CSV headers follow your selected language. Generated ICS files are also saved to your private library.", help3Title: "3. Import your calendar", appleHelp: "Apple Calendar: double-click the .ics file and choose a destination calendar.", googleHelp: "Google Calendar: Settings → Import & export → Import.", outlookHelp: "Outlook: File → Open & Export → Import/Export → Import an iCalendar file.", mobileHelp: "Windows / Android: choose Import in your calendar app or open the shared .ics file.",
-    csvTitle: "Event", csvStart: "Start", csvEnd: "End", csvLocation: "Location", csvNotes: "Notes", csvRecurrence: "Recurrence", csvReminder: "Reminder (minutes)", csvReview: "Review needed", yes: "Yes", no: "No", parseFailed: "Parsing failed",
+    csvTitle: "Event", csvStart: "Start", csvEnd: "End", csvLocation: "Location", csvNotes: "Notes", csvRecurrence: "Recurrence", csvReminder: "Reminder (minutes)", csvReview: "Review needed", yes: "Yes", no: "No", parseFailed: "Parsing failed", serviceUnavailable: "The service is temporarily unavailable. Please try again or ask the administrator to check the database configuration.",
   },
 } as const;
 

@@ -3,8 +3,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && next build",
-    "start": "next start",
+    "build": "sh -c 'export DATABASE_URL=\"${DATABASE_URL:-file:./dev.db}\"; prisma generate && next build'",
+    "start": "sh -c 'export DATABASE_URL=\"${DATABASE_URL:-file:./dev.db}\"; prisma db push --skip-generate && next start'",
     "lint": "next lint",
     "db:push": "prisma db push",
     "db:generate": "prisma generate"

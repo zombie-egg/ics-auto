@@ -47,3 +47,14 @@ npm start
 ```
 
 SQLite 适用于本地开发或单实例部署；多实例生产环境建议将 Prisma datasource 改为托管关系型数据库。
+
+### Zeabur
+
+启动命令会自动运行 `prisma db push` 建表。为了让账号和日历记录在重新部署后仍然存在，请在 Zeabur 挂载持久化卷到 `/data`，并设置：
+
+```env
+DATABASE_URL=file:/data/ics-auto.db
+JWT_SECRET=请替换为至少32位随机字符串
+```
+
+同时在 Zeabur 环境变量中配置 `.env.example` 列出的 AI 服务变量；不要把真实密钥提交到 Git。
