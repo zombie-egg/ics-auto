@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String             @id @default(cuid())
+  email          String?            @unique
+  phone          String?            @unique
+  passwordHash   String
+  resetCode      String?
+  resetExpiresAt DateTime?
+  createdAt      DateTime           @default(now())
+  calendarFiles  UserCalendarFile[]
+}
+
+model UserCalendarFile {
+  id        String   @id @default(cuid())
+  userId    String
+  fileName  String
+  events    String
+  icsText   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, createdAt])
+}

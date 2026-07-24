@@ -1,0 +1,2 @@
+import type { Metadata } from "next"; import "./globals.css"; import { ThemeProvider } from "@/components/theme-provider"; import { LanguageProvider } from "@/components/ui/language-provider";
+export const metadata:Metadata={title:"ICS Auto | AI Calendar Generator",description:"Analyze files and generate standard ICS calendars"}; export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="zh-CN" suppressHydrationWarning><body><ThemeProvider><LanguageProvider>{children}</LanguageProvider></ThemeProvider></body></html>}

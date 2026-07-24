@@ -1,0 +1,2 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+*{box-sizing:border-box} body{margin:0;background:#f8fafc;color:#0f172a;font-family:Georgia,"Times New Roman","Noto Serif SC",serif;font-style:italic;letter-spacing:.01em} .dark body{background:#09090b;color:#fff}.dark body *{color:#fff!important}.dark input::placeholder,.dark textarea::placeholder{color:rgba(255,255,255,.72)!important;opacity:1} input,select,textarea,button{font:inherit} ::selection{background:#93c5fd}

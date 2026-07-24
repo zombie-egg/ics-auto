@@ -1,0 +1,2 @@
+import { NextResponse } from "next/server"; import { getUserId } from "@/lib/auth"; import { prisma } from "@/lib/prisma"; import { localized,requestLocale } from "@/lib/request-locale";
+export async function DELETE(request:Request,{params}:{params:{id:string}}){const locale=requestLocale(request);const userId=await getUserId();if(!userId)return NextResponse.json({error:localized(locale,"未登录","Not signed in")},{status:401});const result=await prisma.userCalendarFile.deleteMany({where:{id:params.id,userId}});return NextResponse.json({ok:!!result.count})}
