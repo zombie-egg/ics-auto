@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
@@ -21,9 +21,9 @@ model User {
 model UserCalendarFile {
   id        String   @id @default(cuid())
   userId    String
-  fileName  String
-  events    String
-  icsText   String
+  fileName  String   @db.VarChar(512)
+  events    String   @db.LongText
+  icsText   String   @db.LongText
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)

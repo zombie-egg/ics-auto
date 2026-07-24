@@ -12,7 +12,7 @@ npx prisma db push
 npm run dev
 ```
 
-访问 `http://localhost:3000`。先注册，再登录；SQLite 数据库会自动创建在 `prisma/dev.db`。
+访问 `http://localhost:3000`。先在 `.env` 配置 MySQL `DATABASE_URL`，执行建表后再注册登录。
 
 ## shadcn 初始化与组件命令
 
@@ -46,14 +46,14 @@ npm run build
 npm start
 ```
 
-SQLite 适用于本地开发或单实例部署；多实例生产环境建议将 Prisma datasource 改为托管关系型数据库。
+应用使用 MySQL 8 持久化用户、日历和历史文件数据。启动命令会执行幂等的 `prisma db push`，后续部署不会清空已有数据。
 
 ### Zeabur
 
-启动命令会自动运行 `prisma db push` 建表。为了让账号和日历记录在重新部署后仍然存在，请在 Zeabur 挂载持久化卷到 `/data`，并设置：
+启动命令会自动运行 `prisma db push` 建表。在 Zeabur 设置远程 MySQL 连接：
 
 ```env
-DATABASE_URL=file:/data/ics-auto.db
+DATABASE_URL=mysql://ics_auto:URL编码后的密码@数据库地址:3306/ics_auto?sslaccept=accept_invalid_certs
 JWT_SECRET=请替换为至少32位随机字符串
 ```
 
