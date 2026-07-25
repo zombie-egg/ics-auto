@@ -58,3 +58,12 @@ JWT_SECRET=请替换为至少32位随机字符串
 ```
 
 同时在 Zeabur 环境变量中配置 `.env.example` 列出的 AI 服务变量；不要把真实密钥提交到 Git。
+
+邮箱验证码注册使用现有 Next.js Node API 和 Prisma，不改变生产启动命令。Zeabur 还需配置：
+
+```env
+QQ_EMAIL=发件QQ邮箱
+QQ_EMAIL_AUTH_CODE=QQ邮箱SMTP授权码
+```
+
+QQ 邮箱 SMTP 固定使用 `smtp.qq.com:465` 和 TLS。部署时 `prisma db push` 会自动创建 `EmailVerification` 表。
