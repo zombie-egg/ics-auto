@@ -29,3 +29,14 @@ model UserCalendarFile {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   @@index([userId, createdAt])
 }
+
+model EmailVerification {
+  id        String   @id @default(cuid())
+  email     String   @unique @db.VarChar(255)
+  codeHash  String   @db.VarChar(64)
+  sentAt    DateTime @default(now())
+  expiresAt DateTime
+  attempts  Int      @default(0)
+
+  @@index([expiresAt])
+}
